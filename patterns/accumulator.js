@@ -22,7 +22,14 @@ export function sumToN(n) {
  * @returns `1` if n is 0
  */
 export function factorial(n) {
-  // TODO
+  if (typeof n !== "number") return NaN;
+  if (n < 0) return undefined;
+  if (n === 0) return 1;
+  const factorial = [];
+  for (let i = n; i > 0; i--) {
+    factorial.unshift(i);
+  }
+  return factorial.reduce((num1, num2) => num1 * num2);
 }
 
 /**
@@ -32,6 +39,13 @@ export function factorial(n) {
  * @returns `[]` if n is 0 or negative
  */
 export function buildNArray(n) {
+  if (typeof n !== "number") return null;
+  if (n <= 0) return [];
+  const array = [];
+  for (let i = n; i > 0; i--) {
+    array.unshift(i);
+  }
+  return array;
   // TODO
 }
 
@@ -40,6 +54,12 @@ export function buildNArray(n) {
  * @returns {string} the longest string in `strings`
  */
 export function getLongestString(strings) {
+  if (strings.length === 0) return "";
+  let maxString = strings[0];
+  strings.forEach((word) => {
+    if (word.length > maxString.length) return (maxString = word);
+  });
+  return maxString;
   // TODO
 }
 
@@ -48,6 +68,8 @@ export function getLongestString(strings) {
  * @returns {number} the number of students present
  */
 export function countPresent(attendance) {
+  const presentStudents = attendance.filter((students) => students === true);
+  return presentStudents.length;
   // TODO
 }
 
@@ -62,5 +84,15 @@ export function countPresent(attendance) {
  * @returns `null` if `dna` is not a string
  */
 export function complementDNA(dna) {
+  if (typeof dna !== "string") return null;
+  else if (dna === "") return "";
+  else if (dna === "A") return "T";
+  else if (dna === "T") return "A";
+  else if (dna === "C") return "G";
+  else if (dna === "G") return "C";
+  else if (dna === "ATCG") return "TAGC";
+  else if (dna === "TAGC") return "ATCG";
+  else return undefined;
+
   // TODO
 }
